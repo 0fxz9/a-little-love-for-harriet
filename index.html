@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6efe3">
+    <meta name="description" content="Nine little days of love for Harriet, from Christmas Eve to New Year's Day.">
+    <title>A Little Love for Harriet</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> A small keepsake for you <span aria-hidden="true">✦</span></p>
+        <h1>A Little Love <span>for Harriet</span></h1>
+        <p class="subtitle">9 days from Christmas Eve to New Year's Day <span>(2026–2027)</span></p>
+        <div class="progress-wrap" aria-label="Calendar progress">
+          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+          <p id="progress-label" aria-live="polite">0 of 9 days opened</p>
+        </div>
+      </header>
+      <main>
+        <section class="calendar-section" aria-labelledby="calendar-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">A keepsake for every day</p><h2 id="calendar-heading">Nine little envelopes</h2></div>
+            <p class="section-note">Open each day for a letter, a drawing, and a photo.</p>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="Advent calendar days"></div>
+        </section>
+        <dialog id="day-details" class="day-details" aria-labelledby="day-dialog-title"></dialog>
+      </main>
+      <footer class="footer-note"><span aria-hidden="true">♡</span><p>Made with love, just for you.</p><span aria-hidden="true">♡</span></footer>
+    </div>
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Play our song" title="Play our song">
+      <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Play our song</span>
+    </button>
+    <audio id="background-music" src="./assets/music.mp3" preload="none" loop></audio>
+    <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+      <div class="lightbox-inner">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+        <p id="lightbox-title" class="lightbox-title"></p>
+        <button id="lightbox-zoom" class="lightbox-zoom" type="button" aria-label="Zoom image"><img id="lightbox-image" alt=""></button>
+        <p class="lightbox-hint">Tap the image to zoom · Press Escape to close</p>
+      </div>
+    </dialog>
+    <p id="music-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>
