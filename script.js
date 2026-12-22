@@ -207,9 +207,10 @@ musicToggle.addEventListener("click", async () => {
     try {
       await music.play();
     } catch {
-      musicStatus.textContent = "Add your song at assets/music.mp3 to play it here.";
+      musicStatus.textContent = "Playback was blocked. Tap Play our song to listen.";
       return;
     }
+    musicStatus.textContent = "";
     musicLabel.textContent = "Pause our song";
     musicToggle.setAttribute("aria-label", "Pause our song");
   } else {
@@ -218,12 +219,24 @@ musicToggle.addEventListener("click", async () => {
     musicToggle.setAttribute("aria-label", "Play our song");
   }
 });
-music.addEventListener("error", () => { musicStatus.textContent = "Add your song at assets/music.mp3 to play it here."; });
+music.addEventListener("error", () => { musicStatus.textContent = "Our song could not be loaded. Please try again later."; });
 music.addEventListener("ended", () => {
   musicLabel.textContent = "Play our song";
   musicToggle.setAttribute("aria-label", "Play our song");
 });
 
+async function attemptAutoplay() {
+  try {
+    await music.play();
+    musicStatus.textContent = "";
+    musicLabel.textContent = "Pause our song";
+    musicToggle.setAttribute("aria-label", "Pause our song");
+  } catch {
+    musicStatus.textContent = "Autoplay may be blocked. Tap Play our song to listen.";
+  }
+}
+
 restoreProgress();
 renderCalendar();
 updateProgress();
+attemptAutoplay();
