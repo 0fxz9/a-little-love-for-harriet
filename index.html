@@ -3,18 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6efe3">
-    <meta name="description" content="Nine little days of love for Harriet, from Christmas Eve to New Year's Day.">
+    <meta name="theme-color" content="#fff4f7">
+    <meta name="description" content="Nine days of memories, drawings, and little reasons to love Harriet.">
     <title>A Little Love for Harriet</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
-      <header class="masthead">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> A small keepsake for you <span aria-hidden="true">✦</span></p>
+      <div class="topbar">
+        <a class="brand-mark" href="#inicio" aria-label="Volver al inicio">
+          <span class="brand-initial" aria-hidden="true">H</span>
+          <span>a little something for you</span>
+        </a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+          <a href="#inicio">Home</a>
+          <a href="#calendar-heading">Memories</a>
+          <a href="#little-things">Little things</a>
+        </nav>
+      </div>
+      <header id="inicio" class="masthead">
+        <p class="eyebrow"><span aria-hidden="true">✧</span> a little collection, just for you <span aria-hidden="true">✧</span></p>
         <h1>A Little Love <span>for Harriet</span></h1>
-        <p class="subtitle">9 days from Christmas Eve to New Year's Day <span>(2026–2027)</span></p>
+        <p class="subtitle">Nine days to keep, from Christmas Eve to New Year's Day <span>(2026–2027)</span></p>
+        <p class="hero-note">Made from our memories and a whole lot of love.</p>
         <div class="progress-wrap" aria-label="Calendar progress">
           <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
           <p id="progress-label" aria-live="polite">0 of 9 days opened</p>
@@ -23,22 +39,34 @@
       <main>
         <section class="calendar-section" aria-labelledby="calendar-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">A keepsake for every day</p><h2 id="calendar-heading">Nine little envelopes</h2></div>
-            <p class="section-note">Open each day for a letter, a drawing, and a photo.</p>
+            <div><p class="eyebrow">a little memory for every day</p><h2 id="calendar-heading">Nine days, little pieces of us</h2></div>
+            <p class="section-note">Open a day to find a letter, a drawing, and a photo.</p>
           </div>
-          <div id="calendar-grid" class="calendar-grid" aria-label="Advent calendar days"></div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="Calendar days"></div>
+        </section>
+        <section id="little-things" class="little-things" aria-labelledby="little-things-title">
+          <p class="eyebrow">in case you ever forget</p>
+          <h2 id="little-things-title">A few things I adore about you</h2>
+          <div class="reason-card" aria-live="polite" aria-atomic="true">
+            <span class="reason-mark" aria-hidden="true">✳</span>
+            <p id="reason-text">I love your eyes.</p>
+            <span class="reason-caption">one little reason, out of so many</span>
+          </div>
+          <button id="reason-button" class="reason-button" type="button">
+            <span aria-hidden="true">↗</span> One more reason
+          </button>
         </section>
         <dialog id="day-details" class="day-details" aria-labelledby="day-dialog-title"></dialog>
       </main>
-      <footer class="footer-note"><span aria-hidden="true">♡</span><p>Made with love, just for you.</p><span aria-hidden="true">♡</span></footer>
+      <footer class="footer-note"><span aria-hidden="true">✧</span><p>made with love, just for you</p><span aria-hidden="true">✧</span></footer>
     </div>
-    <button id="music-toggle" class="music-toggle" type="button" aria-label="Play our song" title="Play our song">
-      <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Play our song</span>
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Play our song" title="Our song">
+      <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Our song</span>
     </button>
     <audio id="background-music" src="./assets/music.mp3" preload="none" loop></audio>
     <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
       <div class="lightbox-inner">
-        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image">×</button>
         <p id="lightbox-title" class="lightbox-title"></p>
         <button id="lightbox-zoom" class="lightbox-zoom" type="button" aria-label="Zoom image"><img id="lightbox-image" alt=""></button>
         <p class="lightbox-hint">Tap the image to zoom · Press Escape to close</p>

@@ -2,8 +2,8 @@
 const DAYS_CONFIG = [
   { day: 1, date: "2026-12-24", label: "December 24", unlocked: true, items: [
     { title: "Today's Letter", image: "./assets/day-01/letter.jpg", note: "" },
-    { title: "Today's Drawing", image: "./assets/day-01/drawing.jpg", note: "" },
-    { title: "A Photo I Love", image: "./assets/day-01/photo.jpg", note: "" },
+    { title: "The First Drawing I Made for You", image: "./assets/day-01/drawing.jpg", note: "The very first drawing I made for you. It had to be the memory for Day One." },
+    { title: "A Photo I Love", image: "./assets/day-01/photo.jpg", note: "I love your eyes. You look so beautiful in this photo; I love seeing you like this." },
   ] },
   { day: 2, date: "2026-12-25", label: "December 25", unlocked: false, items: [
     { title: "Today's Letter", image: "./assets/day-02/letter.jpg", note: "" },
@@ -63,6 +63,42 @@ const music = document.querySelector("#background-music");
 const musicToggle = document.querySelector("#music-toggle");
 const musicLabel = musicToggle.querySelector(".music-label");
 const musicStatus = document.querySelector("#music-status");
+const menuToggle = document.querySelector("#menu-toggle");
+const siteNav = document.querySelector("#site-nav");
+const reasonText = document.querySelector("#reason-text");
+const reasons = [
+  "I love your eyes.",
+  "I love your British accent.",
+  "Cooper is so sweet.",
+  "I love how you look in this photo.",
+  "I love hearing you talk about the things that excite you.",
+  "You make even an ordinary day feel special.",
+];
+let reasonIndex = 0;
+
+function closeMenu() {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
+  siteNav.classList.remove("is-open");
+}
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+  siteNav.classList.toggle("is-open", !isOpen);
+});
+siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
+});
+document.querySelector("#reason-button").addEventListener("click", () => {
+  reasonIndex = (reasonIndex + 1) % reasons.length;
+  reasonText.classList.remove("reason-change");
+  void reasonText.offsetWidth;
+  reasonText.textContent = reasons[reasonIndex];
+  reasonText.classList.add("reason-change");
+});
 
 function restoreProgress() {
   try {
@@ -102,9 +138,9 @@ function renderCalendar() {
     if (selected) classes.push("is-selected");
     if (opened) classes.push("is-opened");
     const lockNote = locked
-      ? `<span class="day-lock-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Unlocks on ${day.label}</span>`
+      ? `<span class="day-lock-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Opens on ${day.label}</span>`
       : `<span class="day-lock-note">${opened ? "Opened with love" : "Tap to open"}</span>`;
-    return `<article class="${classes.join(" ")}">
+    return `<article class="${classes.join(" ")}" style="--card-index:${day.day}">
       ${locked ? '<span class="wax-seal" aria-hidden="true">✦</span>' : ""}
       <button class="day-card-button" type="button" data-day="${day.day}" ${locked ? "disabled" : `aria-expanded="${selected}" aria-controls="day-details"`}>
         <span class="day-number">${String(day.day).padStart(2, "0")}</span>
@@ -134,11 +170,11 @@ function renderDetails() {
     return;
   }
   details.innerHTML = `<button class="dialog-close" type="button" aria-label="Close day details">×</button>
-    <div class="details-heading"><div><p class="eyebrow">A little something for you</p><h2 id="day-dialog-title">Day ${String(day.day).padStart(2, "0")}</h2></div><p class="details-date">${day.label}</p></div>
-    <div class="item-grid">${day.items.map((item, index) => `<article class="memory-card">
+    <div class="details-heading"><div><p class="eyebrow">a little piece of us</p><h2 id="day-dialog-title">Day ${String(day.day).padStart(2, "0")}</h2></div><p class="details-date">${day.label}</p></div>
+    <div class="item-grid">${day.items.map((item, index) => `<article class="memory-card" style="--card-index:${index}">
       <h3>${item.title}</h3>
       <button class="artwork artwork-trigger" type="button" data-image="${item.image}" data-title="${item.title}" aria-label="View ${item.title.toLowerCase()} full screen">
-        <span class="artwork-placeholder" aria-hidden="true"><span class="placeholder-icon">${ITEM_ICONS[index]}</span><span>Add ${item.title.toLowerCase()} here</span></span>
+        <span class="artwork-placeholder" aria-hidden="true"><span class="placeholder-icon">${ITEM_ICONS[index]}</span><span>A little memory for this day</span></span>
         <img src="${item.image}" alt="${item.title}" loading="lazy">
       </button>${item.note ? `<p class="memory-note">${item.note}</p>` : ""}
     </article>`).join("")}</div>`;
@@ -207,7 +243,7 @@ musicToggle.addEventListener("click", async () => {
     try {
       await music.play();
     } catch {
-      musicStatus.textContent = "Playback was blocked. Tap Play our song to listen.";
+      musicStatus.textContent = "Your browser blocked the music. Tap “Our song” to listen.";
       return;
     }
     musicStatus.textContent = "";
@@ -215,13 +251,13 @@ musicToggle.addEventListener("click", async () => {
     musicToggle.setAttribute("aria-label", "Pause our song");
   } else {
     music.pause();
-    musicLabel.textContent = "Play our song";
+    musicLabel.textContent = "Our song";
     musicToggle.setAttribute("aria-label", "Play our song");
   }
 });
 music.addEventListener("error", () => { musicStatus.textContent = "Our song could not be loaded. Please try again later."; });
 music.addEventListener("ended", () => {
-  musicLabel.textContent = "Play our song";
+  musicLabel.textContent = "Our song";
   musicToggle.setAttribute("aria-label", "Play our song");
 });
 
@@ -232,7 +268,7 @@ async function attemptAutoplay() {
     musicLabel.textContent = "Pause our song";
     musicToggle.setAttribute("aria-label", "Pause our song");
   } catch {
-    musicStatus.textContent = "Autoplay may be blocked. Tap Play our song to listen.";
+    musicStatus.textContent = "Autoplay may be blocked. Tap “Our song” to listen.";
   }
 }
 
