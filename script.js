@@ -1,6 +1,6 @@
 // Set unlocked to true for a day when you're ready to share it.
 const DAYS_CONFIG = [
-  { day: 1, date: "2026-12-24", label: "December 24", unlocked: false, items: [
+  { day: 1, date: "2026-12-24", label: "December 24", unlocked: true, items: [
     { title: "Today's Letter", image: "./assets/day-01/letter.jpg", note: "" },
     { title: "Today's Drawing", image: "./assets/day-01/drawing.jpg", note: "" },
     { title: "A Photo I Love", image: "./assets/day-01/photo.jpg", note: "" },
